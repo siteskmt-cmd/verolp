@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vero Pizza & Co.</title>
+<meta name="claude:search" content="Landing page da Vero Pizza & Co., pizzaria napoletana contemporânea de Marília-SP que atende só por delivery. Tem hero com foto de pizza e botão para o cardápio online, uma seção sobre a massa, uma galeria de sabores e uma seção com horários e como pedir. Visual escuro e quente com vermelho e creme da marca. Também chamada de Vero, pizzaria Vero Marília.">
+<meta name="description" content="Pizza napoletana contemporânea em Marília-SP. Massa de longa fermentação, farinha italiana 00 e atendimento exclusivo por delivery. Peça pelo cardápio online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: preto quente de forno + creme e vermelho da logo. Uma aposta: titular serifado enorme sobre a foto real da pizza. Layout: hero em tela cheia, faixa vermelha com informações, três blocos (massa, sabores, pedir) e rodapé legal. */
+:root{
+  --ink:#0e0b0a; --ink-2:#1a1512; --cream:#fdf6ec; --cream-2:#f3e8d8; --red:#e0001a; --red-deep:#b80015; --stone:#a9a094;
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(18px,4.5vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;color-scheme:light}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;line-height:1.02}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 15px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:17px 26px;border-radius:999px;border:1.5px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:focus-visible,.nav a:focus-visible,.foot a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep);transform:translateY(-2px)}
+.btn-line{border-color:rgba(253,246,236,.55);color:var(--cream)}
+.btn-line:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn-line-dark{border-color:rgba(14,11,10,.4);color:var(--ink)}
+.btn-line-dark:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(14,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(253,246,236,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .btn{padding:13px 20px;font-size:13px}
+@media (max-width:760px){.nav ul{display:none}}
+.hero{position:relative;min-height:min(820px,94svh);display:flex;align-items:flex-end;padding:140px 0 72px;background:var(--ink) url("assets/hero.jpg") 68% center/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,11,10,.94) 0%,rgba(14,11,10,.72) 42%,rgba(14,11,10,.12) 100%),linear-gradient(0deg,rgba(14,11,10,.85) 0%,rgba(14,11,10,0) 38%)}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);margin-bottom:26px}
+.hero .sep{width:28px;height:1px;background:rgba(253,246,236,.55)}
+.hero h1{font-size:clamp(46px,9vw,118px);font-weight:300;letter-spacing:-.025em;max-width:11ch}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--cream)}
+.hero h1 b{font-weight:600}
+.hero .lead{max-width:46ch;font-size:clamp(17px,2vw,20px);margin:26px 0 36px;color:rgba(253,246,236,.88)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .proof{margin-top:34px;font-size:15px;color:rgba(253,246,236,.8);display:flex;align-items:center;gap:10px}
+.stars{color:#ffc24a;letter-spacing:2px}
+.strip{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
+.strip .track{display:inline-flex;gap:0;animation:run 38s linear infinite;padding-block:15px}
+.strip span{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-inline:26px;position:relative}
+.strip span::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;transform:translateY(-50%)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip{white-space:normal}.strip .track{display:flex;flex-wrap:wrap;justify-content:center;animation:none}.strip .track span:nth-child(n+6){display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" aria-label="Vero Pizza & Co."><img src="assets/logo-vero.png" alt="Vero Pizza & Co." width="70" height="40"></a>
+    <ul>
+      <li><a href="#a-massa">A massa</a></li>
+      <li><a href="#sabores">Sabores</a></li>
+      <li><a href="#por-quem">Por quem</a></li>
+    </ul>
+    <a class="btn btn-red" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Cardápio</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" aria-label="Vero Pizza & Co.">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span>Delivery em Marília-SP</span><span class="sep" aria-hidden="true"></span><span>Quinta a segunda, 18h30 às 23h</span>
+    </div>
+    <h1>Pizza <em>napoletana</em> <b>contemporânea.</b></h1>
+    <p class="lead">Massa de longa fermentação, farinha italiana 00 e ingredientes frescos. Do forno da Vero até a sua mesa.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio e pedir <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="https://wa.me/5514997247654" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    </div>
+    <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 no Google, com 19 avaliações</p>
+  </div>
+</section>
+
+<div class="strip" aria-label="Informações">
+  <div class="track">
+    <span>Atendimento exclusivo por delivery</span><span>Quinta a segunda, 18h30 às 23h</span><span>Massa de longa fermentação, mínimo 48h</span><span>Farinha italiana 00</span><span>Marília-SP</span>
+    <span>Atendimento exclusivo por delivery</span><span>Quinta a segunda, 18h30 às 23h</span><span>Massa de longa fermentação, mínimo 48h</span><span>Farinha italiana 00</span><span>Marília-SP</span>
+  </div>
+</div>
+
+<style>
+.massa{background:var(--cream);color:var(--ink);padding:clamp(64px,9vw,120px) 0}
+.massa .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,88px);align-items:center}
+.massa .photo{position:relative}
+.massa .photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50% 50% 24px 24px / 38% 38% 24px 24px}
+.massa .photo .seal{position:absolute;right:-8px;bottom:-14px;background:var(--red);color:#fff;border-radius:50%;width:132px;height:132px;display:grid;place-items:center;text-align:center;font:600 12px/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);padding:14px}
+.massa .photo .seal strong{display:block;font:500 40px/1 var(--display);letter-spacing:0;margin-bottom:4px}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:18px}
+.massa h2{font-size:clamp(36px,5.2vw,64px);font-weight:300;letter-spacing:-.02em}
+.massa h2 em{font-style:italic;font-weight:500}
+.massa .txt{margin:22px 0 30px;max-width:48ch;font-size:18px;color:#3b312b}
+.facts{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:0;border-top:1px solid rgba(14,11,10,.18)}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(14,11,10,.18);align-items:baseline}
+.facts b{font:500 26px/1 var(--display)}
+.facts span{color:#3b312b;font-size:16px}
+.fund{font-size:15px;color:#6b5e54;max-width:52ch}
+@media (max-width:860px){.massa .grid{grid-template-columns:1fr}.massa .photo{max-width:520px;margin-inline:auto;width:100%}}
+@media (max-width:420px){.facts li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="massa" id="a-massa">
+  <div class="wrap grid">
+    <div class="photo">
+      <img src="assets/cogumelo.jpg" alt="Pizza napoletana de cogumelos com tomilho e parmesão, com borda alta e dourada" width="900" height="900" loading="lazy">
+      <div class="seal"><span><strong>48h</strong>de fermentação</span></div>
+    </div>
+    <div>
+      <p class="kicker">A massa</p>
+      <h2>Tudo começa na <em>fermentação.</em></h2>
+      <p class="txt">A Vero faz pizza napoletana do jeito contemporâneo: massa leve, borda alta e bem assada, com ingredientes que respeitam o sabor de cada receita.</p>
+      <ul class="facts">
+        <li><b>48 horas</b><span>de fermentação, no mínimo, para uma massa leve e fácil de digerir.</span></li>
+        <li><b>Farinha 00</b><span>italiana, a base da borda macia e do miolo aerado.</span></li>
+        <li><b>Da Itália</b><span>farinha, molho de tomate e azeite importados, com ingredientes frescos por cima.</span></li>
+      </ul>
+      <p class="fund">Criada por Erika e Guilherme Neves, depois de cerca de sete anos vivendo na Europa.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sabores{background:var(--ink);padding:clamp(64px,9vw,120px) 0}
+.sabores .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 40px;margin-bottom:40px}
+.sabores h2{font-size:clamp(36px,5.2vw,64px);font-weight:300;letter-spacing:-.02em;max-width:14ch}
+.sabores h2 em{font-style:italic;font-weight:500}
+.sabores .kicker{color:#ff5a6b}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,18vw,230px);gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:18px;background:var(--ink-2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;font-size:14px;letter-spacing:.06em;background:linear-gradient(0deg,rgba(14,11,10,.88),rgba(14,11,10,0))}
+.g1{grid-column:span 4;grid-row:span 2}
+.g2{grid-column:span 4;grid-row:span 2}
+.g3{grid-column:span 4;grid-row:span 1}
+.g4{grid-column:span 4;grid-row:span 1}
+.sabores .note{margin-top:22px;color:rgba(253,246,236,.65);font-size:15px}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}.g1,.g2{grid-column:span 1;grid-row:span 2}.g3,.g4{grid-column:span 2;grid-row:span 1}}
+</style>
+<section class="sabores" id="sabores">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">Sabores</p>
+        <h2>Feita com tempo, <em>entregue quente.</em></h2>
+      </div>
+      <a class="btn btn-red" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver todos os sabores <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="gal">
+      <figure class="g1"><img src="assets/mortadela-pistache.jpg" alt="Pizza com mortadela, burrata e pistache em caixa da Vero" width="900" height="1350" loading="lazy"><figcaption>Mortadela, burrata e pistache</figcaption></figure>
+      <figure class="g2"><img src="assets/parma.jpg" alt="Pizza com presunto cru, muçarela e redução balsâmica" width="800" height="1066" loading="lazy"><figcaption>Presunto cru e redução balsâmica</figcaption></figure>
+      <figure class="g3"><img src="assets/bacon.jpg" alt="Pizza com bacon e muçarela de búfala" width="700" height="812" loading="lazy" style="object-position:50% 40%"><figcaption>Bacon e muçarela</figcaption></figure>
+      <figure class="g4"><img src="assets/caixa-kraft.jpg" alt="Caixa de pizza da Vero sendo entregue" width="800" height="1200" loading="lazy" style="object-position:50% 52%"><figcaption>Do forno até a sua porta</figcaption></figure>
+    </div>
+    <p class="note">Os sabores, tamanhos e valores de hoje estão sempre no cardápio online.</p>
+  </div>
+</section>
+
+<style>
+.porquem{background:var(--cream);color:var(--ink);padding:clamp(64px,9vw,120px) 0}
+.porquem .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,88px);align-items:center}
+.porquem .pic{position:relative}
+.porquem .pic .main{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:22px;filter:grayscale(1) contrast(1.05)}
+.porquem h2{font-size:clamp(36px,5.2vw,64px);font-weight:300;letter-spacing:-.02em}
+.porquem h2 em{font-style:italic;font-weight:500}
+.porquem .txt{margin:22px 0 0;max-width:50ch;font-size:18px;color:#3b312b}
+.porquem .txt + .txt{margin-top:14px}
+.quote{margin:30px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--red);font:italic 400 clamp(22px,2.6vw,30px)/1.25 var(--display);max-width:26ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(36px,5vw,64px)}
+.pair img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
+.pair img:first-child{object-position:40% 40%}
+.pair img:last-child{filter:grayscale(1)}
+.order{margin-top:clamp(36px,5vw,64px);background:var(--ink);color:var(--cream);border-radius:26px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px 48px;align-items:center}
+.order h3{font-size:clamp(30px,4vw,46px);font-weight:300;letter-spacing:-.02em}
+.order h3 em{font-style:italic;font-weight:500}
+.order .hrs{margin:18px 0 0;display:grid;gap:0}
+.order .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(253,246,236,.16);max-width:380px}
+.order .row:last-child{border-bottom:0}
+.order .off{color:rgba(253,246,236,.55)}
+.order .row b{font-weight:500;font-variant-numeric:tabular-nums}
+.order .btns{display:grid;gap:14px;justify-items:start}
+.order .area{font-size:15px;color:rgba(253,246,236,.7);margin-top:4px}
+@media (max-width:860px){.porquem .grid{grid-template-columns:1fr}.porquem .pic{max-width:460px;margin-inline:auto;width:100%}.order{grid-template-columns:1fr}}
+@media (max-width:480px){.pair{grid-template-columns:1fr}}
+</style>
+<section class="porquem" id="por-quem">
+  <div class="wrap">
+    <div class="grid">
+      <div class="pic">
+        <img class="main" src="assets/casal-retrato.jpg" alt="Erika e Guilherme Neves, fundadores da Vero Pizza & Co." width="900" height="1350" loading="lazy">
+      </div>
+      <div>
+        <p class="kicker">Por quem</p>
+        <h2>Erika e Guilherme, <em>de volta a Marília.</em></h2>
+        <p class="txt">Depois de cerca de sete anos vivendo na Europa, Erika e Guilherme Neves trouxeram na bagagem as experiências gastronômicas de lá e abriram a Vero Pizza & Co. em Marília.</p>
+        <p class="txt">A pizza napoletana de longa fermentação é o centro da casa: massa com tempo, ingredientes italianos e o cuidado de quem faz para quem ama comer bem.</p>
+        <blockquote class="quote">Feita com tempo. Feita para virar memória.</blockquote>
+      </div>
+    </div>
+    <div class="pair">
+      <img src="assets/casal-luz.jpg" alt="Guilherme sorrindo ao lado de Erika, em retrato com luz quente" width="1400" height="933" loading="lazy">
+      <img src="assets/casal-costas.jpg" alt="Erika e Guilherme sorrindo, de costas um para o outro" width="1400" height="933" loading="lazy">
+    </div>
+    <div class="order" id="pedir">
+      <div>
+        <h3>Escolha no cardápio. <em>A gente leva.</em></h3>
+        <dl class="hrs" style="margin-bottom:0">
+          <div class="row"><dt>Quinta a segunda</dt><dd style="margin:0"><b>18h30 às 23h</b></dd></div>
+          <div class="row off"><dt>Terça e quarta</dt><dd style="margin:0">Fechado</dd></div>
+        </dl>
+      </div>
+      <div class="btns">
+        <a class="btn btn-red" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Abrir cardápio <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="https://wa.me/5514997247654" target="_blank" rel="noopener">WhatsApp (14) 99724-7654</a>
+        <p class="area">Atendimento exclusivo por delivery, em Marília-SP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--ink);padding:56px 0 34px}
+.foot .top{display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between;align-items:center;padding-bottom:34px;border-bottom:1px solid rgba(253,246,236,.14)}
+.foot .top img{height:64px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+.foot nav a{font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;opacity:.85}
+.foot nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.foot .bottom{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;padding-top:28px;font-size:14px;color:rgba(253,246,236,.7)}
+.foot .legal{display:grid;gap:4px}
+.foot .legal strong{font-weight:500;color:var(--cream)}
+.foot .by{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.foot .by img{height:34px;width:auto}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo-vero.png" alt="Vero Pizza & Co." width="111" height="64">
+      <nav aria-label="Contato">
+        <a href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Cardápio</a>
+        <a href="https://wa.me/5514997247654" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/veropizza.co/" target="_blank" rel="noopener">@veropizza.co</a>
+      </nav>
+    </div>
+    <div class="bottom">
+      <div class="legal">
+        <strong>Vero Pizza & Co.</strong>
+        <span>CNPJ 68.548.559/0001-94</span>
+        <span>Marília-SP · Delivery de quinta a segunda, 18h30 às 23h</span>
+      </div>
+      <div class="by"><span>Desenvolvido por</span><img src="assets/logo-king-branca.png" alt="KING Marketing" width="62" height="38"></div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>

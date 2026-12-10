@@ -25,13 +25,19 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-wine{background:var(--wine);color:#fff}.btn-wine:hover{background:var(--wine-d)}
-.btn-cream{background:#fbf4ea;color:var(--wine)}.btn-cream:hover{background:#fff}
-.btn-line{border-color:currentColor;background:transparent}
-.btn-line.dark{color:var(--wine)}.btn-line.dark:hover{background:var(--wine);border-color:var(--wine);color:#fff}
-.btn-line.light{color:#fff;border-color:rgba(255,255,255,.7)}.btn-line.light:hover{background:rgba(255,255,255,.14)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 30px;border-radius:2px;font:600 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;isolation:isolate;transition:color .25s,background .25s,border-color .25s}
+.btn .ar{display:inline-block;width:22px;height:1px;background:currentColor;position:relative;transition:width .25s}
+.btn .ar::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .ar{width:32px}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-wine::after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.28);border-radius:1px;pointer-events:none;transition:border-color .25s}
+.btn-wine:hover{background:var(--wine-d)}.btn-wine:hover::after{border-color:rgba(255,255,255,.5)}
+.btn-cream{background:#fbf4ea;color:var(--ink)}
+.btn-cream::after{content:"";position:absolute;inset:4px;border:1px solid rgba(36,26,23,.2);border-radius:1px;pointer-events:none}
+.btn-cream:hover{background:#fff}
+.btn-line{background:transparent;border-color:currentColor}
+.btn-line.dark{color:var(--ink);border-color:rgba(36,26,23,.45)}.btn-line.dark:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-line.light{color:#fff;border-color:rgba(255,255,255,.6)}.btn-line.light:hover{background:#fff;color:var(--ink);border-color:#fff}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 
 /* topo */
@@ -44,10 +50,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 .nav ul a{text-decoration:none;font-size:15px;opacity:.92}
 .nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .nav .actions{display:flex;gap:10px;margin-left:auto}
-.nav .btn{min-height:40px;padding:0 20px;font-size:14px}
+.nav .btn{min-height:42px;padding:0 22px;font-size:11.5px;gap:10px}.nav .btn::after{inset:3px}
 .nav.solid{background:rgba(250,248,245,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .nav.solid .logo .light{display:none}.nav.solid .logo .dark{display:block}
-.nav.solid .btn-line{color:var(--wine)}
+.nav.solid .btn-line{color:var(--ink);border-color:rgba(36,26,23,.45)}.nav.solid .btn-line:hover{background:var(--ink);color:#fff}
 @media (max-width:860px){.nav ul{display:none}.nav .actions .btn-line{display:none}}
 
 /* hero */
@@ -55,29 +61,31 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,15,12,.5) 0%,rgba(24,15,12,.38) 40%,rgba(24,15,12,.66) 100%)}
 .hero .in{padding:120px 0 96px;width:min(820px,100% - 40px)}
-.hero .tag{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9)}
-.hero .tag i{width:34px;height:1px;background:rgba(255,255,255,.6)}
-.hero h1{margin-top:22px;font-size:clamp(46px,8.4vw,100px);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.hero h1{font-size:clamp(46px,8.4vw,100px);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
 .hero h1 em{font-style:italic;font-weight:400}
 .hero .sub{margin:22px auto 34px;max-width:36ch;font:italic 400 clamp(20px,2.4vw,26px)/1.3 var(--serif);color:rgba(255,255,255,.92)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .hero .proof{margin-top:30px;font-size:14px;color:rgba(255,255,255,.85)}
 .hero .proof b{color:#ffc24a;letter-spacing:2px;font-weight:400;margin-right:8px}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:#1c1411 url("assets/poster-land.jpg") center/cover no-repeat}}
 
 /* seção 1: a massa */
 .massa{padding:clamp(72px,9vw,120px) 0;background:var(--bg)}
-.massa .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center;width:min(1060px,100% - 40px);margin-inline:auto}
+.massa .grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,6vw,88px);align-items:center;width:min(1100px,100% - 40px);margin-inline:auto}
 .massa .photo{position:relative}
-.massa .photo img{width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover;border-radius:16px}
-.massa h2{font-size:clamp(34px,4.4vw,52px);margin:14px 0 20px}
-.massa .txt{color:var(--ink-2);max-width:52ch;font-size:17px}
-.feats{list-style:none;margin:30px 0 32px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
-.feats li{display:flex;align-items:center;gap:14px;font-size:15px}
-.feats .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--wine)}
-.feats svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:860px){.massa .grid{grid-template-columns:1fr}}
-@media (max-width:420px){.feats{grid-template-columns:1fr}}
+.massa .photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50% 50% 14px 14px / 38% 38% 14px 14px}
+.massa .seal{position:absolute;right:-6px;bottom:-14px;width:128px;height:128px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;text-align:center;font:500 11px/1.25 var(--sans);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-8deg);padding:14px;box-shadow:0 10px 24px -10px rgba(36,26,23,.5)}
+.massa .seal strong{display:block;font:500 40px/1 var(--serif);letter-spacing:0;margin-bottom:4px}
+.massa h2{font-size:clamp(38px,5vw,62px);margin:14px 0 0;letter-spacing:-.01em}
+.massa h2 em{font-style:italic;font-weight:400}
+.massa .txt{margin:22px 0 28px;color:var(--ink-2);max-width:48ch;font-size:17px}
+.facts{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.facts b{font:500 28px/1 var(--serif)}
+.facts span{color:var(--ink-2);font-size:15.5px}
+.massa .fund{font-size:14.5px;color:var(--mut);max-width:52ch;margin-bottom:28px}
+@media (max-width:860px){.massa .grid{grid-template-columns:1fr}.massa .photo{max-width:520px;margin-inline:auto;width:100%}}
+@media (max-width:420px){.facts li{grid-template-columns:1fr;gap:4px}}
 
 /* seção 2: destaques */
 .dest{padding:clamp(64px,8vw,104px) 0;background:var(--bg);border-top:1px solid var(--line)}
@@ -148,7 +156,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
     </ul>
     <div class="actions">
       <a class="btn btn-line light" href="https://wa.me/5514997247654" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Delivery</a>
+      <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Cardápio</a>
     </div>
   </div>
 </header>
@@ -160,13 +168,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
     <source src="assets/hero-land.mp4" type="video/mp4">
   </video>
   <div class="in">
-    <p class="tag"><i></i>Delivery em Marília-SP<i></i></p>
     <h1>Pizza <em>napoletana</em> contemporânea.</h1>
     <p class="sub">Massa de longa fermentação, farinha italiana 00 e ingredientes frescos, do nosso forno até a sua mesa.</p>
     <div class="cta">
-      <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio e pedir</a>
-      <a class="btn btn-cream" href="https://wa.me/5514997247654" target="_blank" rel="noopener">Pedir no WhatsApp</a>
-      <a class="btn btn-line light" href="#a-massa">Conhecer a massa</a>
+      <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio e pedir <i class="ar" aria-hidden="true"></i></a>
+      <a class="btn btn-line light" href="https://wa.me/5514997247654" target="_blank" rel="noopener">Pedir no WhatsApp</a>
     </div>
     <p class="proof"><b>★★★★★</b>5,0 no Google, com 19 avaliações</p>
   </div>
@@ -176,18 +182,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
   <div class="grid">
     <div class="photo">
       <img src="assets/cogumelo.jpg" alt="Pizza napoletana de cogumelos com tomilho e parmesão, com borda alta e dourada" width="900" height="900" loading="lazy">
+      <div class="seal"><span><strong>48h</strong>de fermentação</span></div>
     </div>
     <div>
       <p class="eyebrow">A massa</p>
-      <h2>Você conhece a pizza napoletana da Vero?</h2>
-      <p class="txt">A Vero faz pizza napoletana do jeito contemporâneo: massa leve, borda alta e bem assada, com ingredientes que respeitam o sabor de cada receita. Tudo começa na fermentação, que leva no mínimo 48 horas.</p>
-      <ul class="feats">
-        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Fermentação de 48h+</li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>Farinha italiana 00</li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/></svg></span>Azeite e molho importados</li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Delivery em Marília-SP</li>
+      <h2>Tudo começa na <em>fermentação.</em></h2>
+      <p class="txt">A Vero faz pizza napoletana do jeito contemporâneo: massa leve, borda alta e bem assada, com ingredientes que respeitam o sabor de cada receita.</p>
+      <ul class="facts">
+        <li><b>48 horas</b><span>de fermentação, no mínimo, para uma massa leve e fácil de digerir.</span></li>
+        <li><b>Farinha 00</b><span>italiana, a base da borda macia e do miolo aerado.</span></li>
+        <li><b>Da Itália</b><span>farinha, molho de tomate e azeite importados, com ingredientes frescos por cima.</span></li>
       </ul>
-      <a class="btn btn-line dark" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio</a>
+      <p class="fund">Criada por Erika e Guilherme Neves, depois de cerca de sete anos vivendo na Europa.</p>
+      <a class="btn btn-line dark" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio <i class="ar" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -212,7 +219,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       <div class="tx"><h3>Azeite aromatizado Vero</h3><p>Para finalizar a pizza na mesa, ao seu gosto.</p></div>
     </article>
   </div>
-  <div class="more"><a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio completo</a></div>
+  <div class="more"><a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio completo <i class="ar" aria-hidden="true"></i></a></div>
 </section>
 
 <section class="quem" id="por-quem">
@@ -239,7 +246,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       </dl>
     </div>
     <div class="btns">
-      <a class="btn btn-cream" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Abrir cardápio</a>
+      <a class="btn btn-cream" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Abrir cardápio <i class="ar" aria-hidden="true"></i></a>
       <a class="btn btn-line light" href="https://wa.me/5514997247654" target="_blank" rel="noopener">WhatsApp (14) 99724-7654</a>
       <p class="area">Atendimento exclusivo por delivery, em Marília-SP.</p>
     </div>

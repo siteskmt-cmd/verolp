@@ -104,12 +104,34 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 .dest .note{margin-top:14px;text-align:center;font-size:14px;color:var(--mut)}
 @media (max-width:860px){.cards{grid-template-columns:1fr;max-width:460px}}
 
+
+/* avaliações Google */
+.aval{padding:clamp(64px,8vw,104px) 0;background:var(--bg);border-top:1px solid var(--line)}
+.aval .head{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;width:min(1100px,100% - 40px);margin:0 auto 40px}
+.aval h2{font-size:clamp(34px,4.4vw,52px);margin-top:12px;max-width:16ch}
+.aval .score{display:flex;align-items:center;gap:18px;text-decoration:none}
+.aval .score .n{font:500 64px/1 var(--serif);color:var(--ink)}
+.aval .score .st{color:#e0a21a;letter-spacing:3px;font-size:18px;line-height:1}
+.aval .score small{display:block;margin-top:6px;font-size:13px;color:var(--mut);letter-spacing:.04em}
+.aval .score:hover small{color:var(--wine)}
+.aval .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1100px,100% - 40px);margin-inline:auto}
+.aval .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px}
+.aval .card .st{color:#e0a21a;letter-spacing:3px;font-size:15px;line-height:1}
+.aval .card p{font:italic 400 21px/1.35 var(--serif);color:var(--ink);flex:1}
+.aval .card footer{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.aval .card footer b{font-weight:500;color:var(--ink-2)}
+.aval .card footer i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.aval .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
+@media (max-width:900px){.aval .cards{grid-template-columns:1fr}}
+
 /* seção 3: por quem + pedir */
 .quem{padding:clamp(72px,9vw,120px) 0;background:var(--beige)}
 .quem .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center;width:min(1060px,100% - 40px);margin-inline:auto}
 .quem h2{font-size:clamp(34px,4.4vw,52px);margin:14px 0 20px}
 .quem .txt{color:var(--ink-2);max-width:50ch;font-size:17px}
 .quem .txt + .txt{margin-top:14px}
+.quem h2 em{font-style:italic;font-weight:400}
+.quem .sig{margin-top:18px;font-size:16px}.quem .sig em{font:italic 500 24px var(--serif);margin-right:10px}.quem .sig span{color:var(--mut);font-size:14px}
 .quem blockquote{margin:28px 0 0;padding-left:20px;border-left:2px solid var(--wine);font:italic 400 clamp(22px,2.6vw,30px)/1.25 var(--serif);max-width:24ch;color:var(--ink)}
 .quem .pic img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 28%;border-radius:16px}
 .quem .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(1060px,100% - 40px);margin:clamp(36px,5vw,56px) auto 0}
@@ -152,6 +174,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       <li><a href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Cardápio</a></li>
       <li><a href="#a-massa">A massa</a></li>
       <li><a href="#sabores">Sabores</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#por-quem">Por quem</a></li>
     </ul>
     <div class="actions">
@@ -174,7 +197,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio e pedir <i class="ar" aria-hidden="true"></i></a>
       <a class="btn btn-line light" href="https://wa.me/5514997247654" target="_blank" rel="noopener">Pedir no WhatsApp</a>
     </div>
-    <p class="proof"><b>★★★★★</b>5,0 no Google, com 19 avaliações</p>
+    <p class="proof"><a href="#avaliacoes" style="text-decoration:none"><b>★★★★★</b>5,0 no Google, com 19 avaliações</a></p>
   </div>
 </section>
 
@@ -222,13 +245,64 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
   <div class="more"><a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio completo <i class="ar" aria-hidden="true"></i></a></div>
 </section>
 
+<section class="aval" id="avaliacoes">
+  <div class="head">
+    <div>
+      <p class="eyebrow">Quem já pediu</p>
+      <h2>Avaliações no Google.</h2>
+    </div>
+    <a class="score" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener" aria-label="Ver as 19 avaliações da Vero no Google">
+      <span class="n">5,0</span>
+      <span><span class="st">★★★★★</span><small>19 avaliações no Google</small></span>
+    </a>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“Melhor pizza de Marília, uma massa incrível, daquelas idênticas às que eu comi na Itália. Super recomendo, virei cliente fiel.”</p>
+      <footer><b>Kayk Carvalho</b></footer>
+    </article>
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“A característica das pizzas me fez lembrar muito as que já provei na Europa. Parabéns, ganhou um cliente!”</p>
+      <footer><b>Vitor Cortez</b><i>Local Guide</i></footer>
+    </article>
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“Pizza maravilhosa, perfeita para acompanhar um vinho! Usam bons ingredientes, tudo na medida certa!”</p>
+      <footer><b>Guilherme Kumizaki</b><i>Local Guide</i></footer>
+    </article>
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“Excelentes pizzas! Sabores fantásticos, excelentes ingredientes. A massa é o diferencial: agilidade e cuidado até na entrega!”</p>
+      <footer><b>Edgar Arquitetura</b></footer>
+    </article>
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“A melhor pizza de Marília, tanto em sabor quanto em serviço! Sou cliente fiel e recomendo!”</p>
+      <footer><b>Leila Montanha</b></footer>
+    </article>
+    <article class="card">
+      <div class="st" aria-label="5 estrelas">★★★★★</div>
+      <p>“Melhor pizza da cidade, sem dúvidas!!!”</p>
+      <footer><b>Aline Verdi</b></footer>
+    </article>
+  </div>
+  <div class="actions">
+    <a class="btn btn-wine" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener">Ver todas no Google <i class="ar" aria-hidden="true"></i></a>
+    <a class="btn btn-line dark" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener">Avaliar a Vero</a>
+  </div>
+</section>
+
 <section class="quem" id="por-quem">
   <div class="grid">
     <div>
       <p class="eyebrow">Por quem</p>
-      <h2>Erika e Guilherme, de volta a Marília.</h2>
-      <p class="txt">Depois de cerca de sete anos vivendo na Europa, Erika e Guilherme Neves trouxeram na bagagem as experiências gastronômicas de lá e abriram a Vero Pizza & Co. em Marília.</p>
-      <p class="txt">A pizza napoletana de longa fermentação é o centro da casa: massa com tempo, ingredientes italianos e o cuidado de quem faz para quem ama comer bem.</p>
+      <h2>Sete anos de Europa. <em>Uma pizza nossa.</em></h2>
+      <p class="txt">Por quase sete anos, a Europa foi a nossa casa. Em cada viagem, uma curiosidade nos acompanhava: descobrir restaurantes, experimentar sabores e entender a relação de cada cultura com a comida. Dividimos mesas com gente do mundo inteiro, e isso nos ensinou a valorizar os pequenos detalhes.</p>
+      <p class="txt">Na cozinha italiana, encontramos uma filosofia que virou nossa: menos é mais. Ingrediente de qualidade, respeito à origem e cada sabor falando por si.</p>
+      <p class="txt">Ao voltar ao Brasil, trouxemos mais do que lembranças: trouxemos a vontade de transformar tudo isso em algo nosso. Assim nasceu a Vero. A pizza napoletana é o nosso ponto de partida, mas não o nosso limite. Estamos só começando.</p>
+      <p class="txt sig"><em>Benvenuti alla Vero!</em> <span>Erika e Guilherme</span></p>
       <blockquote>Feita com tempo. Feita para virar memória.</blockquote>
     </div>
     <div class="pic"><img src="assets/casal-retrato.jpg" alt="Erika e Guilherme Neves, fundadores da Vero Pizza & Co." width="900" height="1350" loading="lazy"></div>

@@ -107,22 +107,35 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 
 /* avaliações Google */
 .aval{padding:clamp(64px,8vw,104px) 0;background:var(--bg);border-top:1px solid var(--line)}
-.aval .head{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;width:min(1100px,100% - 40px);margin:0 auto 40px}
-.aval h2{font-size:clamp(34px,4.4vw,52px);margin-top:12px;max-width:16ch}
-.aval .score{display:flex;align-items:center;gap:18px;text-decoration:none}
-.aval .score .n{font:500 64px/1 var(--serif);color:var(--ink)}
-.aval .score .st{color:#e0a21a;letter-spacing:3px;font-size:18px;line-height:1}
-.aval .score small{display:block;margin-top:6px;font-size:13px;color:var(--mut);letter-spacing:.04em}
-.aval .score:hover small{color:var(--wine)}
-.aval .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1100px,100% - 40px);margin-inline:auto}
-.aval .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px}
-.aval .card .st{color:#e0a21a;letter-spacing:3px;font-size:15px;line-height:1}
-.aval .card p{font:italic 400 21px/1.35 var(--serif);color:var(--ink);flex:1}
-.aval .card footer{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
-.aval .card footer b{font-weight:500;color:var(--ink-2)}
-.aval .card footer i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.aval .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
-@media (max-width:900px){.aval .cards{grid-template-columns:1fr}}
+.aval .head{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;width:min(1100px,100% - 40px);margin:0 auto 32px}
+.aval h2{font-size:clamp(34px,4.4vw,52px);margin-top:12px}
+.aval .gbox{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px;text-decoration:none}
+.aval .gbox svg{width:30px;height:30px;flex:none}
+.aval .gbox .n{font:500 40px/1 var(--sans);color:#202124}
+.aval .gbox .st{color:#fbbc04;letter-spacing:2px;font-size:17px;line-height:1;display:block}
+.aval .gbox small{display:block;margin-top:3px;font-size:13px;color:#5f6368}
+.aval .gbox:hover small{text-decoration:underline}
+.aval .car{position:relative;width:min(1100px,100% - 40px);margin-inline:auto}
+.aval .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.aval .track::-webkit-scrollbar{display:none}
+.aval .card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:#fff;border:1px solid #dadce0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;font-family:var(--sans);color:#202124}
+.aval .who{display:flex;align-items:center;gap:12px}
+.aval .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:500 18px/1 var(--sans);flex:none}
+.aval .who b{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.aval .who small{display:block;font-size:12.5px;color:#5f6368}
+.aval .who svg{width:20px;height:20px;margin-left:auto;align-self:flex-start;flex:none}
+.aval .card .st{color:#fbbc04;letter-spacing:2px;font-size:16px;line-height:1}
+.aval .card p{font-size:15px;line-height:1.55;color:#3c4043;flex:1}
+.aval .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #dadce0;background:#fff;color:#202124;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;display:grid;place-items:center;z-index:2;transition:opacity .2s}
+.aval .nav-btn:hover{background:#f1f3f4}.aval .nav-btn[disabled]{opacity:0;pointer-events:none}
+.aval .nav-btn.prev{left:-22px}.aval .nav-btn.next{right:-22px}
+.aval .nav-btn svg{width:20px;height:20px}
+.aval .dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.aval .dots i{width:8px;height:8px;border-radius:50%;background:#dadce0;transition:background .2s,width .2s}
+.aval .dots i.on{background:var(--wine);width:22px;border-radius:4px}
+.aval .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+@media (max-width:900px){.aval .card{flex-basis:calc((100% - 16px)/2)}.aval .nav-btn.prev{left:-8px}.aval .nav-btn.next{right:-8px}}
+@media (max-width:620px){.aval .card{flex-basis:86%}.aval .nav-btn{display:none}}
 
 /* seção 3: por quem + pedir */
 .quem{padding:clamp(72px,9vw,120px) 0;background:var(--beige)}
@@ -197,7 +210,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       <a class="btn btn-wine" href="https://veropizza.mandarpedido.com" target="_blank" rel="noopener">Ver cardápio e pedir <i class="ar" aria-hidden="true"></i></a>
       <a class="btn btn-line light" href="https://wa.me/5514997247654" target="_blank" rel="noopener">Pedir no WhatsApp</a>
     </div>
-    <p class="proof"><a href="#avaliacoes" style="text-decoration:none"><b>★★★★★</b>5,0 no Google, com 19 avaliações</a></p>
   </div>
 </section>
 
@@ -251,42 +263,51 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
       <p class="eyebrow">Quem já pediu</p>
       <h2>Avaliações no Google.</h2>
     </div>
-    <a class="score" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener" aria-label="Ver as 19 avaliações da Vero no Google">
-      <span class="n">5,0</span>
-      <span><span class="st">★★★★★</span><small>19 avaliações no Google</small></span>
+    <a class="gbox" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener" aria-label="Ver as 19 avaliações da Vero no Google">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span class="n">5,0</span><span><span class="st">★★★★★</span><small>19 avaliações no Google</small></span>
     </a>
   </div>
-  <div class="cards">
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“Melhor pizza de Marília, uma massa incrível, daquelas idênticas às que eu comi na Itália. Super recomendo, virei cliente fiel.”</p>
-      <footer><b>Kayk Carvalho</b></footer>
-    </article>
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“A característica das pizzas me fez lembrar muito as que já provei na Europa. Parabéns, ganhou um cliente!”</p>
-      <footer><b>Vitor Cortez</b><i>Local Guide</i></footer>
-    </article>
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“Pizza maravilhosa, perfeita para acompanhar um vinho! Usam bons ingredientes, tudo na medida certa!”</p>
-      <footer><b>Guilherme Kumizaki</b><i>Local Guide</i></footer>
-    </article>
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“Excelentes pizzas! Sabores fantásticos, excelentes ingredientes. A massa é o diferencial: agilidade e cuidado até na entrega!”</p>
-      <footer><b>Edgar Arquitetura</b></footer>
-    </article>
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“A melhor pizza de Marília, tanto em sabor quanto em serviço! Sou cliente fiel e recomendo!”</p>
-      <footer><b>Leila Montanha</b></footer>
-    </article>
-    <article class="card">
-      <div class="st" aria-label="5 estrelas">★★★★★</div>
-      <p>“Melhor pizza da cidade, sem dúvidas!!!”</p>
-      <footer><b>Aline Verdi</b></footer>
-    </article>
+  <div class="car">
+    <button class="nav-btn prev" type="button" aria-label="Avaliações anteriores" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="track" id="avtrack" tabindex="0" aria-label="Avaliações de clientes no Google">
+      <article class="card">
+        <div class="who"><span class="av" style="background:#1a73e8">K</span><div><b>Kayk Carvalho</b><small>Avaliação no Google</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>Melhor pizza de Marília, uma massa incrível, daquelas idênticas às que eu comi na Itália. Super recomendo, virei cliente fiel.</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#e37400">V</span><div><b>Vitor Cortez</b><small>Local Guide · 14 avaliações</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>A característica das pizzas me fez lembrar muito as que já provei na Europa. Parabéns, ganhou um cliente!</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#188038">G</span><div><b>Guilherme Kumizaki</b><small>Local Guide · 17 avaliações</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>Pizza maravilhosa, perfeita para acompanhar um vinho! Usam bons ingredientes, tudo na medida certa!</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#a142f4">E</span><div><b>Edgar Arquitetura</b><small>Avaliação no Google</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>Excelentes pizzas! Sabores fantásticos, excelentes ingredientes. A massa é o diferencial: agilidade e cuidado até na entrega!</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#d93025">L</span><div><b>Leila Montanha</b><small>Avaliação no Google</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>A melhor pizza de Marília, tanto em sabor quanto em serviço! Sou cliente fiel e recomendo!</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#12b5cb">A</span><div><b>Aline Verdi</b><small>Avaliação no Google</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>Melhor pizza da cidade, sem dúvidas!!!</p>
+      </article>
+      <article class="card">
+        <div class="who"><span class="av" style="background:#5f6368">L</span><div><b>Luis Cesar Pereira</b><small>Local Guide · 254 avaliações</small></div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.900-6.100C.9 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <div class="st" aria-label="5 estrelas">★★★★★</div>
+        <p>A pizza é maravilhosa e muito diferenciada das pizzas normais que existem no mercado. É tudo feito com muito capricho. Virei cliente e recomendo demais!</p>
+      </article>
+    </div>
+    <button class="nav-btn next" type="button" aria-label="Próximas avaliações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <div class="dots" id="avdots" aria-hidden="true"></div>
   </div>
   <div class="actions">
     <a class="btn btn-wine" href="https://www.google.com/maps?cid=3013247129139245744" target="_blank" rel="noopener">Ver todas no Google <i class="ar" aria-hidden="true"></i></a>
@@ -351,6 +372,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
 
 <script>
 (function(){var n=document.getElementById('nav');function f(){n.classList.toggle('solid',window.scrollY>40)}f();window.addEventListener('scroll',f,{passive:true})})();
+(function(){var t=document.getElementById('avtrack');if(!t)return;var p=document.querySelector('.aval .prev'),n=document.querySelector('.aval .next'),d=document.getElementById('avdots'),cs=t.children,k=cs.length;
+for(var i=0;i<k;i++)d.appendChild(document.createElement('i'));
+function step(){return cs[0].getBoundingClientRect().width+16}
+function upd(){var m=t.scrollWidth-t.clientWidth,x=t.scrollLeft;p.disabled=x<4;n.disabled=x>m-4;var idx=Math.round(x/step()),ds=d.children;for(var i=0;i<ds.length;i++)ds[i].className=i===idx?'on':''}
+p.onclick=function(){t.scrollBy({left:-step(),behavior:'smooth'})};n.onclick=function(){t.scrollBy({left:step(),behavior:'smooth'})};
+t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();n.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}})})();
 </script>
 </body>
 </html>
